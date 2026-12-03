@@ -1,110 +1,58 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const wa = (texto) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(texto)}`;
-  const pesos = (n) => '$' + n.toLocaleString('es-CO');
   const sinTildes = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const nombreCat = (id) => CATEGORIAS.find((c) => c.id === id)?.nombre || '';
   const leer = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch { /* modo privado */ } };
+  const urlMapa = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const botonAsesor = (clases = '') => `<button type="button" class="boton ${clases}" data-asesor>Hablar con un asesor</button>`;
 
   /* ---------- Cabecera y pie ---------- */
   const pagina = document.body.dataset.pagina;
-  const enlaces = [['index.html', 'Inicio', 'inicio'], ['catalogo.html', 'Catálogo', 'catalogo'], ['contacto.html', 'Contacto', 'contacto']];
+  const enlaces = [['index.html', 'Inicio', 'inicio'], ['catalogo.html', 'Catálogo', 'catalogo'], ['sedes.html', 'Sedes', 'sedes']];
   const nav = enlaces.map(([h, t, id]) => `<a href="${h}"${id === pagina ? ' aria-current="page"' : ''}>${t}</a>`).join('');
 
   $('#cabecera').innerHTML = `
     <div class="contenedor barra">
       <a href="index.html" class="marca"><img src="assets/img/logo-marca.png" alt="Casablanca Store" width="2521" height="253"></a>
       <nav class="menu">${nav}</nav>
-      <button class="boton boton-pedido" type="button" data-abrir-pedido>Mi pedido <span class="contador">0</span></button>
+      ${botonAsesor('boton-cabecera')}
     </div>`;
 
   $('#pie').innerHTML = `
     <div class="contenedor pie-rejilla">
       <div><img class="pie-logo" src="assets/img/logo.png" alt="Casablanca Store, la casa de todos" width="2522" height="401"></div>
-      <div><h4>Visítanos</h4><p>${SITE.direccion}<br>${SITE.ciudad}${SITE.horario ? '<br>' + SITE.horario : ''}</p></div>
-      <div><h4>Escríbenos</h4><p><a href="${wa('Hola Casablanca, quiero hacer un pedido.')}" target="_blank" rel="noopener">WhatsApp ${SITE.telefonoVisible}</a><br><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram ${SITE.instagramUsuario}</a></p></div>
+      <div><h4>Sedes</h4>${SEDES.map((s) => `<p><a href="sedes.html#${s.id}">${s.nombre}</a><br>${s.direccion}</p>`).join('')}</div>
+      <div><h4>Síguenos</h4><p><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram ${SITE.instagramUsuario}</a></p>
+        ${SEDES.filter((s) => s.facebook).map((s) => `<p><a href="${s.facebook}" target="_blank" rel="noopener">Facebook ${s.tipo}</a></p>`).join('')}</div>
     </div>
     <div class="legal">
       <p><strong>El exceso de alcohol es perjudicial para la salud.</strong> Prohíbese el expendio de bebidas embriagantes a menores de edad.</p>
-      <p>© ${new Date().getFullYear()} ${SITE.nombre}</p>
+      <p>© ${new Date().getFullYear()} ${SITE.nombre} · ${SITE.ciudad}</p>
     </div>`;
 
-  /* ---------- Pedido ---------- */
-  let pedido = {};
-  try { pedido = JSON.parse(leer('cb-pedido') || '{}'); } catch { pedido = {}; }
-  Object.keys(pedido).forEach((id) => { if (!PRODUCTOS.some((p) => p.id === id)) delete pedido[id]; });
-
-  document.body.insertAdjacentHTML('beforeend', `
-    <dialog class="panel" id="panel" aria-label="Mi pedido">
-      <div class="panel-cab"><h3>Mi pedido</h3><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button></div>
-      <div class="panel-lista"></div>
-      <div class="panel-pie"></div>
-    </dialog>
-    <div class="aviso" role="status" aria-live="polite"></div>`);
-  const panel = $('#panel');
-
-  function pintarPedido() {
-    const items = Object.entries(pedido).map(([id, n]) => ({ ...PRODUCTOS.find((p) => p.id === id), n }));
-    $$('.contador').forEach((c) => (c.textContent = items.reduce((s, i) => s + i.n, 0)));
-    $('.panel-lista').innerHTML = items.length
-      ? items.map((i) => `
-        <div class="linea">
-          <div><strong>${i.nombre}</strong><small>${i.detalle}${i.precio ? ' · ' + pesos(i.precio) : ''}</small></div>
-          <div class="cantidad">
-            <button type="button" data-menos="${i.id}" aria-label="Quitar uno">−</button><span>${i.n}</span>
-            <button type="button" data-mas="${i.id}" aria-label="Agregar uno">+</button>
-          </div>
-        </div>`).join('')
-      : '<p class="vacio">Tu pedido está vacío.</p>';
-    if (!items.length) {
-      $('.panel-pie').innerHTML = '<a class="boton lleno" href="catalogo.html">Ver catálogo</a>';
-      return;
-    }
-    const completos = items.every((i) => i.precio);
-    const total = items.reduce((s, i) => s + (i.precio || 0) * i.n, 0);
-    const texto = `Hola Casablanca, quiero pedir:\n${items.map((i) => `• ${i.n} x ${i.nombre} (${i.detalle})`).join('\n')}${completos ? `\nTotal: ${pesos(total)}` : '\n¿Me confirman precio y disponibilidad?'}`;
-    $('.panel-pie').innerHTML = `
-      ${completos ? `<p class="total">Total <strong>${pesos(total)}</strong></p>` : '<p class="nota">Precio y disponibilidad se confirman por WhatsApp.</p>'}
-      <a class="boton lleno" href="${wa(texto)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`;
-  }
-
+  /* ---------- Asesor (todavía sin función) ---------- */
+  $$('[data-boton-asesor]').forEach((el) => (el.innerHTML = botonAsesor('lleno')));
+  document.body.insertAdjacentHTML('beforeend', '<div class="aviso" role="status" aria-live="polite"></div>');
   let temporizador;
-  function avisar(texto) {
-    const a = $('.aviso');
-    a.textContent = texto;
-    a.classList.add('visible');
-    clearTimeout(temporizador);
-    temporizador = setTimeout(() => a.classList.remove('visible'), 1800);
-  }
-
-  function cambiar(id, delta) {
-    pedido[id] = (pedido[id] || 0) + delta;
-    if (pedido[id] <= 0) delete pedido[id];
-    guardar('cb-pedido', JSON.stringify(pedido));
-    pintarPedido();
-  }
-
   document.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (e.target === panel) return panel.close();   // clic en el fondo
-    if (!b) return;
-    if (b.dataset.agregar) { cambiar(b.dataset.agregar, 1); avisar('Agregado a tu pedido'); }
-    if (b.dataset.mas) cambiar(b.dataset.mas, 1);
-    if (b.dataset.menos) cambiar(b.dataset.menos, -1);
-    if (b.hasAttribute('data-abrir-pedido')) panel.showModal();
-    if (b.hasAttribute('data-cerrar')) panel.close();
+    if (!e.target.closest('[data-asesor]')) return;
+    // Aquí se conectará el asesor (WhatsApp o chat) cuando el cliente lo defina.
+    const aviso = $('.aviso');
+    aviso.textContent = 'Muy pronto podrás hablar con un asesor';
+    aviso.classList.add('visible');
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => aviso.classList.remove('visible'), 2600);
   });
 
-  /* ---------- Productos ---------- */
+  /* ---------- Catálogo ---------- */
   const tarjeta = (p) => `
     <article class="producto">
       <div class="vitrina">${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" loading="lazy">` : ART.botella(p.cat)}</div>
       <p class="etiqueta">${nombreCat(p.cat)}</p>
       <h3>${p.nombre}</h3>
-      <p class="detalle">${p.detalle} · ${p.precio ? pesos(p.precio) : 'Precio por WhatsApp'}</p>
-      <button class="boton" type="button" data-agregar="${p.id}">Agregar</button>
+      <p class="detalle">${p.detalle}</p>
     </article>`;
 
   const categorias = $('#categorias');
@@ -131,7 +79,6 @@
       const lista = PRODUCTOS.filter((p) => (!cat || p.cat === cat) && (!q || sinTildes(`${p.nombre} ${nombreCat(p.cat)}`).includes(q)));
       rejilla.innerHTML = lista.map(tarjeta).join('');
       $('#sin-resultados').hidden = lista.length > 0;
-      $('#preguntar').href = wa(`Hola Casablanca, ¿tienen ${buscador.value.trim() || nombreCat(cat) || 'este producto'}?`);
     };
     filtros.addEventListener('click', (e) => {
       const b = e.target.closest('button');
@@ -144,25 +91,34 @@
     pintar();
   }
 
-  /* ---------- Contacto ---------- */
-  $$('[data-wa]').forEach((a) => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
-  $$('[data-dato]').forEach((el) => (el.textContent = SITE[el.dataset.dato]));
-
-  const mapa = $('#mapa');
-  if (mapa) mapa.src = `https://www.google.com/maps?q=${encodeURIComponent(SITE.mapa)}&z=17&output=embed`;
-
-  const formulario = $('#formulario');
-  if (formulario) {
-    formulario.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = new FormData(formulario);
-      window.open(wa(`Hola Casablanca, soy ${d.get('nombre')}.\nMotivo: ${d.get('motivo')}\n${d.get('mensaje')}`), '_blank', 'noopener');
-    });
+  /* ---------- Sedes ---------- */
+  const resumen = $('#sedes-resumen');
+  if (resumen) {
+    resumen.innerHTML = SEDES.map((s) => `
+      <a class="sede-tarjeta" href="sedes.html#${s.id}">
+        <p class="etiqueta">${s.tipo}</p><h3>${s.nombre}</h3><p>${s.direccion}<br>${SITE.ciudad}</p><span>Ver sede →</span>
+      </a>`).join('');
   }
 
-  if (SITE.horario) $$('[data-horario]').forEach((el) => (el.hidden = false));
-
-  pintarPedido();
+  const lista = $('#sedes');
+  if (lista) {
+    lista.innerHTML = SEDES.map((s) => `
+      <section class="sede dos" id="${s.id}">
+        <div>
+          <p class="etiqueta">${s.tipo}</p>
+          <h2>${s.nombre}</h2>
+          <div class="dato"><h4>Dirección</h4><p>${s.direccion}<br>${SITE.ciudad}</p></div>
+          ${s.telefono ? `<div class="dato"><h4>Teléfono</h4><p><a href="tel:+57${s.telefono.replace(/\D/g, '')}">${s.telefono}</a></p></div>` : ''}
+          ${s.horario ? `<div class="dato"><h4>Horario</h4><p>${s.horario}</p></div>` : ''}
+          ${s.mapa ? `<div class="acciones"><a class="boton" href="${urlMapa(s.mapa)}" target="_blank" rel="noopener">Cómo llegar</a></div>` : ''}
+        </div>
+        ${s.mapa
+          ? `<iframe class="mapa" title="Mapa de ${s.nombre}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(s.mapa)}&z=17&output=embed"></iframe>`
+          : '<div class="mapa mapa-pendiente"><img src="assets/img/logo.png" alt="" width="2522" height="401"><p>Mapa disponible pronto</p></div>'}
+      </section>`).join('');
+    // Las sedes se pintan después de cargar, así que el salto al ancla se hace a mano.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
 
   /* ---------- Mayoría de edad ---------- */
   if (leer('cb-mayor') !== 'si') {

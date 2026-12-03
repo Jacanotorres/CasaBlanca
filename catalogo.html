@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catálogo · Casablanca Store</title>
+  <title>Catálogo de licores · Casablanca Store</title>
   <meta name="description" content="Aguardiente, ron, whisky, tequila, vodka, ginebra, vinos y cervezas.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -16,12 +16,20 @@
   <header id="cabecera"></header>
   <main>
     <div class="contenedor final">
-      <div class="encabezado"><div class="titulo-seccion"><h1>Catálogo</h1><p>Arma tu pedido y envíalo por WhatsApp.</p></div></div>
-      <label class="buscador"><input id="buscar" type="search" placeholder="Buscar una botella…" aria-label="Buscar producto" autocomplete="off"></label>
+      <div class="encabezado"><div class="titulo-seccion"><h1>Catálogo de licores</h1><p>Nacionales e importados.</p></div></div>
+      <label class="buscador"><input id="buscar" type="search" placeholder="Buscar una botella…" aria-label="Buscar en el catálogo" autocomplete="off"></label>
       <div class="filtros" id="filtros" role="group" aria-label="Categorías"></div>
       <div class="productos" id="catalogo"></div>
-      <div class="sin-resultados" id="sin-resultados" hidden><p>No lo vemos en el catálogo, pero puedes preguntarnos.</p><a class="boton lleno" id="preguntar" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+      <div class="sin-resultados" id="sin-resultados" hidden><p>No encontramos esa botella en el catálogo.</p></div>
     </div>
+
+    <section class="seccion asesor">
+      <div class="contenedor">
+        <div class="titulo-seccion"><h2>¿Buscas algo especial?</h2></div>
+        <p>Un asesor de la casa te ayudará a escoger.</p>
+        <div data-boton-asesor></div>
+      </div>
+    </section>
   </main>
   <footer id="pie"></footer>
   <script src="assets/js/data.js"></script>

@@ -32,9 +32,7 @@ h4 { font-size: .85rem; letter-spacing: .2em; margin-bottom: .6rem; }
 .boton:hover { background: var(--negro); color: var(--blanco); }
 .boton.lleno { background: var(--negro); color: var(--blanco); }
 .boton.lleno:hover { background: var(--blanco); color: var(--negro); }
-.boton-pedido { padding: .65rem .9rem .5rem 1.1rem; }
-.contador { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; background: var(--negro); color: var(--blanco); letter-spacing: 0; padding: 3px 5px 0; }
-.boton-pedido:hover .contador { background: var(--blanco); color: var(--negro); }
+.boton-cabecera { font-size: .75rem; padding: .75rem 1rem .6rem; }
 .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; }
 
 /* Portada */
@@ -68,66 +66,55 @@ h4 { font-size: .85rem; letter-spacing: .2em; margin-bottom: .6rem; }
 .producto h3 { font-size: 1.15rem; margin: .35rem 0; flex: 1; }
 .detalle { color: var(--gris); font-size: .92rem; margin-bottom: .9rem; }
 
-/* Pasos */
-.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; counter-reset: paso; }
-.pasos li { list-style: none; counter-increment: paso; }
-.pasos li::before { content: counter(paso); display: block; font-family: var(--titulo); font-weight: 800; font-size: 3.4rem; line-height: 1; margin-bottom: .8rem; }
-.pasos h3 { font-size: 1.2rem; margin-bottom: .5rem; }
-.pasos p { color: var(--gris); max-width: 19rem; margin-inline: auto; }
+/* La casa y sedes */
+.manifiesto { max-width: 46rem; margin-inline: auto; text-align: center; font-size: clamp(1.2rem, 2.4vw, 1.55rem); font-weight: 300; }
+.sedes-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.sede-tarjeta { display: block; text-decoration: none; text-align: center; border: 1px solid var(--linea); padding: 2.5rem 1.5rem 2rem; transition: border-color .2s; }
+.sede-tarjeta:hover { border-color: var(--negro); }
+.sede-tarjeta h3 { font-size: 1.6rem; margin: .4rem 0 .8rem; }
+.sede-tarjeta span { display: inline-block; margin-top: 1.2rem; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; border-bottom: 2px solid var(--negro); }
+.sede { padding-block: 3.5rem; border-top: 1px solid var(--linea); scroll-margin-top: 90px; }
+.sede h2 { margin: .4rem 0 .6rem; }
+.asesor { text-align: center; }
+.asesor .titulo-seccion { margin-bottom: 0; }
+.asesor p { color: var(--gris); max-width: 32rem; margin: 1rem auto 2rem; }
 
-/* Ubicación y contacto */
+/* Datos y mapa */
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
 .dato { padding-block: 1.2rem; border-bottom: 1px solid var(--linea); }
 .dato p { font-size: 1.15rem; }
 .mapa { width: 100%; height: 420px; border: 1px solid var(--linea); filter: grayscale(1); }
+.mapa-pendiente { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 2rem; filter: none; }
+.mapa-pendiente img { width: min(280px, 100%); }
+.mapa-pendiente p { color: var(--gris); font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
 .dos .acciones { justify-content: flex-start; margin-top: 2rem; }
 
 /* Catálogo */
 .encabezado { padding-block: 4rem 2.5rem; text-align: center; }
 .encabezado .titulo-seccion { margin: 0; }
 .buscador { display: block; width: min(460px, 100%); margin: 0 auto 1.5rem; }
-input, select, textarea { width: 100%; font: inherit; color: inherit; background: var(--blanco); border: 1px solid #cfcfcf; border-radius: 0; padding: .85rem 1rem; }
-input:focus, select:focus, textarea:focus { border-color: var(--negro); outline: 1px solid var(--negro); }
+input { width: 100%; font: inherit; color: inherit; background: var(--blanco); border: 1px solid #cfcfcf; border-radius: 0; padding: .85rem 1rem; }
+input:focus { border-color: var(--negro); outline: 1px solid var(--negro); }
 .filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 3rem; }
 .filtros button { font: inherit; font-size: .85rem; background: var(--blanco); color: var(--negro); border: 1px solid #cfcfcf; border-radius: 99px; padding: .45rem 1.1rem; cursor: pointer; }
 .filtros button:hover { border-color: var(--negro); }
 .filtros button[aria-pressed="true"] { background: var(--negro); border-color: var(--negro); color: var(--blanco); }
 .sin-resultados { text-align: center; padding-block: 2rem; }
-.sin-resultados p { margin-bottom: 1.2rem; }
+.sin-resultados p { color: var(--gris); }
 .final { padding-bottom: 5rem; }
-
-/* Formulario */
-form label { display: block; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 1.2rem; }
-form label > * { margin-top: .45rem; letter-spacing: 0; text-transform: none; font-size: 1rem; }
-textarea { resize: vertical; }
 
 /* Pie */
 #pie { border-top: 1.5px solid var(--negro); padding-top: 3.5rem; }
 .pie-rejilla { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; align-items: start; padding-bottom: 3rem; }
 .pie-logo { width: 300px; }
+.pie-rejilla p + p { margin-top: .8rem; }
 .legal { border-top: 1px solid var(--linea); text-align: center; padding: 1.4rem 20px; font-size: .85rem; }
 .legal p + p { color: var(--gris); margin-top: .3rem; }
 
-/* Panel de pedido */
+/* Aviso */
 dialog { background: var(--blanco); color: var(--negro); border: 0; }
-.panel { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(420px, 100%); max-width: 100%; padding: 0; border-left: 1.5px solid var(--negro); }
-.panel[open] { display: flex; flex-direction: column; }
-.panel::backdrop { background: rgb(0 0 0 / .35); }
-.panel-cab { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--linea); }
-.cerrar { background: none; border: 0; font-size: 2rem; line-height: 1; cursor: pointer; color: inherit; }
-.panel-lista { flex: 1; overflow: auto; padding: 0 1.4rem; }
-.linea { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--linea); }
-.linea small { display: block; color: var(--gris); }
-.cantidad { display: flex; align-items: center; gap: .7rem; }
-.cantidad button { width: 32px; height: 32px; border: 1px solid var(--negro); background: var(--blanco); color: var(--negro); font-size: 1.1rem; cursor: pointer; }
-.vacio { color: var(--gris); padding-block: 2rem; text-align: center; }
-.panel-pie { padding: 1.4rem; border-top: 1px solid var(--linea); }
-.panel-pie .boton { width: 100%; }
-.nota, .total { margin-bottom: .9rem; }
-.nota { color: var(--gris); font-size: .9rem; }
-.total { display: flex; justify-content: space-between; font-size: 1.15rem; }
-.aviso { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--negro); color: var(--blanco); padding: .7rem 1.3rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: .25s; z-index: 10; }
-.aviso.visible { opacity: 1; transform: translate(-50%, 0); }
+.aviso { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); width: max-content; max-width: calc(100% - 32px); text-align: center; background: var(--negro); color: var(--blanco); padding: .8rem 1.3rem; opacity: 0; visibility: hidden; pointer-events: none; transition: .25s; z-index: 10; }
+.aviso.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
 /* Mayoría de edad */
 .edad { margin: auto; width: 100%; height: 100%; max-width: 100%; max-height: 100%; padding: 2rem 20px; text-align: center; }
@@ -140,19 +127,19 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   .categorias, .productos { grid-template-columns: repeat(2, 1fr); }
   .dos, .pie-rejilla { grid-template-columns: 1fr; }
-  .pasos { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .barra { flex-wrap: wrap; gap: .6rem 1rem; justify-content: space-between; padding-block: .8rem; }
-  .marca img { width: 170px; }
+  #cabecera { position: static; }
+  .marca { margin-inline: auto; }
+  .marca img { width: 210px; }
   .menu { order: 3; width: 100%; margin: 0; justify-content: center; }
-  .boton-pedido { font-size: .72rem; letter-spacing: .1em; }
+  .boton-cabecera { order: 4; width: 100%; }
   .portada { min-height: 70svh; }
   .seccion { padding-block: 3.5rem; }
   .productos { gap: 2rem .8rem; }
   .producto .vitrina { height: 220px; }
   .producto .vitrina svg { height: 175px; }
   .producto h3 { font-size: 1rem; }
-  .producto .boton { padding-inline: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
