@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo · Casablanca Store</title>
+  <meta name="description" content="Aguardiente, ron, whisky, tequila, vodka, ginebra, vinos y cervezas.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-pagina="catalogo">
+  <header id="cabecera"></header>
+  <main>
+    <div class="contenedor final">
+      <div class="encabezado"><div class="titulo-seccion"><h1>Catálogo</h1><p>Arma tu pedido y envíalo por WhatsApp.</p></div></div>
+      <label class="buscador"><input id="buscar" type="search" placeholder="Buscar una botella…" aria-label="Buscar producto" autocomplete="off"></label>
+      <div class="filtros" id="filtros" role="group" aria-label="Categorías"></div>
+      <div class="productos" id="catalogo"></div>
+      <div class="sin-resultados" id="sin-resultados" hidden><p>No lo vemos en el catálogo, pero puedes preguntarnos.</p><a class="boton lleno" id="preguntar" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+    </div>
+  </main>
+  <footer id="pie"></footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/art.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

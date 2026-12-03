@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casablanca Store · Licorera en Buenaventura</title>
+  <meta name="description" content="Licorera Casablanca Store en el centro de Buenaventura. Arma tu pedido y envíalo por WhatsApp.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=League+Spartan:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body data-pagina="inicio">
+  <header id="cabecera"></header>
+  <main>
+    <section class="contenedor portada">
+      <h1><img src="assets/img/logo.png" alt="Casablanca Store, la casa de todos" width="2522" height="401"></h1>
+      <p>Tu licorera en el centro de Buenaventura. Escoge tus botellas, arma el pedido y envíalo por WhatsApp.</p>
+      <div class="acciones">
+        <a class="boton lleno" href="catalogo.html">Ver catálogo</a>
+        <a class="boton" data-wa="Hola Casablanca, quiero hacer un pedido.">Pedir por WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="titulo-seccion"><h2>¿Qué vas a llevar?</h2></div>
+        <div class="categorias" id="categorias"></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="titulo-seccion"><h2>Destacados de la casa</h2></div>
+        <div class="productos" id="destacados"></div>
+        <p class="centro"><a class="boton" href="catalogo.html">Ver todo</a></p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="titulo-seccion"><h2>Pedir es fácil</h2></div>
+        <ol class="pasos">
+          <li><h3>Escoge</h3><p>Agrega al pedido las botellas y cervezas que quieras.</p></li>
+          <li><h3>Envía</h3><p>Tu lista sale armada por WhatsApp con un solo toque.</p></li>
+          <li><h3>Coordina</h3><p>Te confirmamos precio, disponibilidad y cómo recibirlo.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor dos">
+        <div>
+          <h2>La casa de todos</h2>
+          <div class="dato"><h4>Dirección</h4><p><span data-dato="direccion"></span><br><span data-dato="ciudad"></span></p></div>
+          <div class="dato"><h4>WhatsApp</h4><p data-dato="telefonoVisible"></p></div>
+          <div class="acciones"><a class="boton lleno" href="contacto.html">Cómo llegar</a></div>
+        </div>
+        <iframe class="mapa" id="mapa" title="Mapa de Casablanca Store" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+  <footer id="pie"></footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/art.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
