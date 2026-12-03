@@ -47,26 +47,28 @@ const CATEGORIAS = [
 
 // Catálogo de referencia: ajustar con el inventario real.
 // foto: ruta opcional (ej. 'assets/img/productos/old-parr.jpg'); sin foto se dibuja la botella.
+// Las fotos actuales son provisionales (olimpica.com y jumbocolombia.com):
+// reemplazarlas por fotos propias u oficiales antes de publicar.
 // destacado: aparece en la portada.
 const PRODUCTOS = [
-  { id: 'blanco-valle',   cat: 'aguardiente', nombre: 'Aguardiente Blanco del Valle', detalle: '750 ml', destacado: true },
-  { id: 'antioqueno',     cat: 'aguardiente', nombre: 'Aguardiente Antioqueño',       detalle: '750 ml' },
-  { id: 'nectar',         cat: 'aguardiente', nombre: 'Aguardiente Néctar',           detalle: '750 ml' },
-  { id: 'viejo-caldas',   cat: 'ron',         nombre: 'Ron Viejo de Caldas',          detalle: '750 ml', destacado: true },
-  { id: 'medellin',       cat: 'ron',         nombre: 'Ron Medellín Añejo',           detalle: '750 ml' },
-  { id: 'old-parr',       cat: 'whisky',      nombre: 'Old Parr 12 años',             detalle: '750 ml', destacado: true },
-  { id: 'buchanans',      cat: 'whisky',      nombre: "Buchanan's Deluxe 12 años",    detalle: '750 ml', destacado: true },
-  { id: 'jw-red',         cat: 'whisky',      nombre: 'Johnnie Walker Red Label',     detalle: '700 ml' },
-  { id: 'jose-cuervo',    cat: 'tequila',     nombre: 'José Cuervo Especial',         detalle: '750 ml' },
-  { id: 'don-julio',      cat: 'tequila',     nombre: 'Don Julio Reposado',           detalle: '750 ml', destacado: true },
-  { id: 'absolut',        cat: 'vodka',       nombre: 'Absolut Original',             detalle: '700 ml' },
-  { id: 'smirnoff',       cat: 'vodka',       nombre: 'Smirnoff No. 21',              detalle: '750 ml' },
-  { id: 'tanqueray',      cat: 'ginebra',     nombre: 'Tanqueray London Dry',         detalle: '700 ml', destacado: true },
-  { id: 'beefeater',      cat: 'ginebra',     nombre: 'Beefeater London Dry',         detalle: '700 ml' },
-  { id: 'casillero',      cat: 'vino',        nombre: 'Casillero del Diablo Cabernet', detalle: '750 ml' },
-  { id: 'gato-negro',     cat: 'vino',        nombre: 'Gato Negro Merlot',            detalle: '750 ml' },
-  { id: 'jp-chenet',      cat: 'vino',        nombre: 'JP Chenet Ice Edition',        detalle: '750 ml', destacado: true },
-  { id: 'club-colombia',  cat: 'cerveza',     nombre: 'Club Colombia Dorada',         detalle: 'Six pack' },
-  { id: 'poker',          cat: 'cerveza',     nombre: 'Poker',                        detalle: 'Six pack' },
-  { id: 'corona',         cat: 'cerveza',     nombre: 'Corona Extra',                 detalle: 'Six pack', destacado: true }
+  { id: 'blanco-valle',   cat: 'aguardiente', nombre: 'Aguardiente Blanco del Valle', detalle: 'Sin azúcar · 750 ml', destacado: true, foto: 'assets/img/productos/blanco-valle.jpg' },
+  { id: 'antioqueno',     cat: 'aguardiente', nombre: 'Aguardiente Antioqueño',       detalle: '750 ml', foto: 'assets/img/productos/antioqueno.jpg' },
+  { id: 'nectar',         cat: 'aguardiente', nombre: 'Aguardiente Néctar',           detalle: '750 ml', foto: 'assets/img/productos/nectar.jpg' },
+  { id: 'viejo-caldas',   cat: 'ron',         nombre: 'Ron Viejo de Caldas',          detalle: '750 ml', destacado: true, foto: 'assets/img/productos/viejo-caldas.jpg' },
+  { id: 'medellin',       cat: 'ron',         nombre: 'Ron Medellín 3 Años', detalle: '750 ml', foto: 'assets/img/productos/medellin.jpg' },
+  { id: 'old-parr',       cat: 'whisky',      nombre: 'Old Parr 12 años',             detalle: '750 ml', destacado: true, foto: 'assets/img/productos/old-parr.jpg' },
+  { id: 'buchanans',      cat: 'whisky',      nombre: "Buchanan's Deluxe 12 años",    detalle: '750 ml', destacado: true, foto: 'assets/img/productos/buchanans.jpg' },
+  { id: 'jw-red',         cat: 'whisky',      nombre: 'Johnnie Walker Red Label',     detalle: '700 ml', foto: 'assets/img/productos/jw-red.jpg' },
+  { id: 'jose-cuervo',    cat: 'tequila',     nombre: 'José Cuervo Especial',         detalle: '750 ml', foto: 'assets/img/productos/jose-cuervo.jpg' },
+  { id: 'don-julio',      cat: 'tequila',     nombre: 'Don Julio Reposado', detalle: '700 ml', destacado: true, foto: 'assets/img/productos/don-julio.jpg' },
+  { id: 'absolut',        cat: 'vodka',       nombre: 'Absolut Original',             detalle: '700 ml', foto: 'assets/img/productos/absolut.jpg' },
+  { id: 'smirnoff',       cat: 'vodka',       nombre: 'Smirnoff Red', detalle: '700 ml', foto: 'assets/img/productos/smirnoff.jpg' },
+  { id: 'tanqueray',      cat: 'ginebra',     nombre: 'Tanqueray London Dry',         detalle: '700 ml', destacado: true, foto: 'assets/img/productos/tanqueray.jpg' },
+  { id: 'beefeater',      cat: 'ginebra',     nombre: 'Beefeater London Dry',         detalle: '700 ml', foto: 'assets/img/productos/beefeater.jpg' },
+  { id: 'casillero',      cat: 'vino',        nombre: 'Casillero del Diablo Cabernet', detalle: '750 ml', foto: 'assets/img/productos/casillero.jpg' },
+  { id: 'gato-negro',     cat: 'vino',        nombre: 'Gato Negro Merlot',            detalle: '750 ml', foto: 'assets/img/productos/gato-negro.jpg' },
+  { id: 'jp-chenet',      cat: 'vino',        nombre: 'JP Chenet Ice Edition Rosado', detalle: '750 ml', destacado: true, foto: 'assets/img/productos/jp-chenet.jpg' },
+  { id: 'club-colombia',  cat: 'cerveza',     nombre: 'Club Colombia Dorada', detalle: 'Six pack · 330 ml', foto: 'assets/img/productos/club-colombia.jpg' },
+  { id: 'poker',          cat: 'cerveza',     nombre: 'Poker', detalle: 'Six pack en lata · 330 ml', foto: 'assets/img/productos/poker.jpg' },
+  { id: 'corona',         cat: 'cerveza',     nombre: 'Corona Extra', detalle: 'Six pack · 330 ml', destacado: true, foto: 'assets/img/productos/corona.jpg' }
 ];
