@@ -40,6 +40,14 @@
       <p>© ${new Date().getFullYear()} ${SITE.nombre} · ${SITE.ciudad} · <a class="discreto" href="panel.html">Acceso empleados</a></p>
     </div>`;
 
+  /* ---------- Botones fijos: panel (a un lado) y WhatsApp ---------- */
+  document.body.insertAdjacentHTML('beforeend', `
+    <a class="lateral-panel" href="panel.html" title="Entrar al panel para editar los licores">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4"/></svg>
+      <span>Panel<em class="lateral-extra"> empleados</em></span>
+    </a>
+    <button type="button" class="flotante-wa" data-asesor aria-label="Escríbenos por WhatsApp"><span class="icono-wa" aria-hidden="true"></span><span class="flotante-texto">Escríbenos</span></button>`);
+
   /* ---------- Asesor: WhatsApp de cada sede ---------- */
   $$('[data-boton-asesor]').forEach((el) => (el.innerHTML = botonAsesor('lleno')));
   document.body.insertAdjacentHTML('beforeend', `
@@ -87,13 +95,20 @@
       <h3>${esc(p.nombre)}</h3>
       <p class="detalle">${esc(p.detalle)}</p>
       ${p.precio ? `<p class="precio">${oferta ? `<s>${dinero(p.precio)}</s> <strong class="rojo">${dinero(p.precioOferta)}</strong>` : `<strong>${dinero(p.precio)}</strong>`}</p>` : ''}
-      <button type="button" class="boton chico" data-consultar="${esc(p.id)}"${p.agotado ? ' disabled' : ''}>${p.agotado ? 'Agotado' : 'Consultar'}</button>
+      <button type="button" class="boton chico" data-consultar="${esc(p.id)}"${p.agotado ? ' disabled' : ''}>${p.agotado ? 'Agotado' : '<span class="icono-wa" aria-hidden="true"></span>Consultar'}</button>
     </article>`;
   };
   const cats = (lista) => CATEGORIAS.filter((c) => lista.some((p) => p.cat === c.id));
 
   /* ---------- Promociones (carrusel de la portada) ---------- */
-  const pintarPromos = (promos) => {
+  // Botellas que acompañan una promoción sin imagen propia, según a dónde lleva su botón.
+  const botellasDe = (pr, productos) => {
+    const cat = /cat=([a-z-]+)/.exec(pr.enlace || '')?.[1];
+    const lista = pr.enlace === 'ofertas' || cat === 'ofertas' ? productos.filter(enOferta)
+      : cat ? productos.filter((p) => p.cat === cat) : productos.filter((p) => p.destacado);
+    return lista.filter((p) => !p.agotado && urlSegura(p.foto)).slice(0, 3);
+  };
+  const pintarPromos = (promos, productos) => {
     const caja = $('#promos');
     if (!caja) return;
     if (!promos.length) { caja.hidden = true; return; }
@@ -104,6 +119,7 @@
         <div class="carrusel-pistas">
           ${promos.map((pr, i) => {
             const img = urlSegura(pr.imagen);
+            const botellas = img ? [] : botellasDe(pr, productos);
             return `<article class="diapositiva estilo-${esc(pr.estilo)}${i === 0 ? ' activa' : ''}" aria-hidden="${i !== 0}">
               ${img ? `<img class="diapo-foto" src="${esc(img)}" alt="" loading="lazy">` : ''}
               <div class="diapo-texto">
@@ -112,6 +128,7 @@
                 ${pr.texto ? `<p>${esc(pr.texto)}</p>` : ''}
                 <a class="boton" href="${esc(enlaceDe(pr))}">${esc(pr.boton || 'Ver más')}</a>
               </div>
+              ${botellas.length ? `<div class="diapo-botellas" aria-hidden="true">${botellas.map((p) => `<span><img src="${esc(urlSegura(p.foto))}" alt=""></span>`).join('')}</div>` : ''}
             </article>`;
           }).join('')}
         </div>
@@ -134,6 +151,13 @@
     puntos.forEach((p, i) => p.addEventListener('click', () => { ir(i); arrancar(); }));
     caja.addEventListener('mouseenter', () => clearInterval(reloj));
     caja.addEventListener('mouseleave', arrancar);
+    let inicioX = null;
+    caja.addEventListener('touchstart', (e) => { inicioX = e.touches[0].clientX; clearInterval(reloj); }, { passive: true });
+    caja.addEventListener('touchend', (e) => {
+      const d = e.changedTouches[0].clientX - (inicioX ?? e.changedTouches[0].clientX);
+      if (Math.abs(d) > 40) ir(actual + (d < 0 ? 1 : -1));
+      arrancar();
+    });
     arrancar();
   };
 
@@ -163,7 +187,7 @@
           </div>
           ${s.mapa
             ? `<iframe class="mapa" title="Mapa de ${esc(s.nombre)}" loading="lazy" src="https://www.google.com/maps?q=${encodeURIComponent(s.mapa)}&z=17&output=embed"></iframe>`
-            : '<div class="mapa mapa-pendiente"><img src="assets/img/logo.png" alt="" width="2522" height="401"><p>Mapa disponible pronto</p></div>'}
+            : `<div class="mapa mapa-pendiente"><img src="assets/img/logo.png" alt="" width="2522" height="401"><p>Te compartimos la ubicación por WhatsApp</p>${numero(s) ? `<a class="boton claro" href="https://wa.me/${numero(s)}?text=${encodeURIComponent(`Hola Casablanca Store, ¿me comparten la ubicación de la ${s.nombre}?`)}" target="_blank" rel="noopener">Pedir ubicación</a>` : ''}</div>`}
         </section>`).join('');
       if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
@@ -174,13 +198,15 @@
   Datos.cargar().then(({ productos, promos, config }) => {
     PRODUCTOS_VIVOS = productos; CONFIG = config;
     pintarSedes(); // los números de WhatsApp pueden venir del panel
-    pintarPromos(promos);
+    pintarPromos(promos, productos);
 
     const categorias = $('#categorias');
     if (categorias) {
       categorias.innerHTML = CATEGORIAS.map((c) => {
-        const n = productos.filter((p) => p.cat === c.id).length;
-        return `<a class="categoria" href="catalogo.html?cat=${c.id}"><div class="vitrina">${ART.botella(c.id)}</div><span>${c.nombre}</span><small>${n} ${n === 1 ? 'producto' : 'productos'}</small></a>`;
+        const suyos = productos.filter((p) => p.cat === c.id);
+        const n = suyos.length;
+        const muestra = urlSegura((suyos.find((p) => p.destacado && p.foto) || suyos.find((p) => p.foto))?.foto);
+        return `<a class="categoria" href="catalogo.html?cat=${c.id}"><div class="vitrina">${muestra ? `<img src="${esc(muestra)}" alt="" loading="lazy">` : ART.botella(c.id)}</div><span>${c.nombre}</span><small>${n} ${n === 1 ? 'producto' : 'productos'}</small></a>`;
       }).join('');
     }
 
@@ -228,6 +254,14 @@
       pintar();
     }
   });
+
+  /* ---------- Aparición suave al bajar ---------- */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const mirador = new IntersectionObserver((vistos) => vistos.forEach((v) => {
+      if (v.isIntersecting) { v.target.classList.add('visto'); mirador.unobserve(v.target); }
+    }), { rootMargin: '0px 0px -40px' });
+    $$('.titulo-seccion, .categorias, .sedes-resumen, .manifiesto').forEach((el) => { el.classList.add('aparece'); mirador.observe(el); });
+  }
 
   /* ---------- Mayoría de edad ---------- */
   if (leer('cb-mayor') !== 'si') {
