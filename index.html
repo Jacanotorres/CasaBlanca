@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Casablanca Store · La casa de todos</title>
   <meta name="description" content="Casablanca Store, licores nacionales e importados en Buenaventura. Conoce el catálogo y nuestras sedes.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,19 +15,32 @@
 <body data-pagina="inicio">
   <header id="cabecera"></header>
   <main>
-    <section class="contenedor portada">
-      <h1><img src="assets/img/logo.png" alt="Casablanca Store, la casa de todos" width="2522" height="401"></h1>
-      <p>Licores nacionales e importados en Buenaventura.</p>
-      <div class="acciones">
-        <a class="boton lleno" href="catalogo.html">Ver catálogo</a>
-        <a class="boton" href="sedes.html">Nuestras sedes</a>
+    <section class="portada-negra">
+      <div class="contenedor portada">
+        <h1><img src="assets/img/logo.png" alt="Casablanca Store, la casa de todos" width="2522" height="401"></h1>
+        <p>Licores nacionales e importados en Buenaventura.</p>
+        <div class="acciones">
+          <a class="boton rojo" href="catalogo.html?cat=ofertas">Ver ofertas</a>
+          <a class="boton claro" href="catalogo.html">Ver catálogo</a>
+        </div>
       </div>
     </section>
 
-    <section class="seccion">
+    <section class="promos" id="promos" aria-label="Promociones" hidden></section>
+
+    <section class="cinta">
+      <div class="contenedor cinta-rejilla">
+        <div><strong>Pide por WhatsApp</strong><span>Un asesor de la casa te atiende</span></div>
+        <div><strong>Dos sedes</strong><span>Centro y El Jorge, en Buenaventura</span></div>
+        <div><strong>Nacionales e importados</strong><span>La botella de siempre y la que quieres probar</span></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="ofertas-seccion" hidden>
       <div class="contenedor">
-        <div class="titulo-seccion"><h2>La casa de todos</h2></div>
-        <p class="manifiesto">Casablanca es una casa de puertas abiertas: un lugar para encontrar la botella de siempre, descubrir una nueva y celebrar como en casa.</p>
+        <div class="titulo-seccion rojo"><h2>Ofertas de la casa</h2><p>Precios especiales por tiempo limitado.</p></div>
+        <div class="productos" id="ofertas"></div>
+        <p class="centro"><a class="boton" href="catalogo.html?cat=ofertas">Ver todas las ofertas</a></p>
       </div>
     </section>
 
@@ -46,6 +59,13 @@
       </div>
     </section>
 
+    <section class="seccion manifiesto-negro">
+      <div class="contenedor">
+        <div class="titulo-seccion"><h2>La casa de todos</h2></div>
+        <p class="manifiesto">Casablanca es una casa de puertas abiertas: un lugar para encontrar la botella de siempre, descubrir una nueva y celebrar como en casa.</p>
+      </div>
+    </section>
+
     <section class="seccion">
       <div class="contenedor">
         <div class="titulo-seccion"><h2>Sedes y sucursales</h2></div>
@@ -56,13 +76,15 @@
     <section class="seccion asesor">
       <div class="contenedor">
         <div class="titulo-seccion"><h2>¿Buscas algo especial?</h2></div>
-        <p>Un asesor de la casa te ayudará a escoger.</p>
+        <p>Escríbenos por WhatsApp: un asesor de la casa te ayuda a escoger.</p>
         <div data-boton-asesor></div>
       </div>
     </section>
   </main>
   <footer id="pie"></footer>
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/datos.js"></script>
   <script src="assets/js/art.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
