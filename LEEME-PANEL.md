@@ -17,7 +17,7 @@ Mientras `assets/js/config.js` tenga `url` vacío, todo funciona pero **solo en 
 1. Crear un proyecto nuevo en supabase.com (uno solo de Casablanca).
 2. SQL Editor → pegar `supabase-casablanca.sql` → Run. Al final del archivo está cómo crear el primer administrador y a cada empleado.
 3. Project Settings → API: copiar la URL y la llave pública (*publishable* / *anon*) en `assets/js/config.js`.
-4. Entrar a `panel.html` como admin → Ajustes → **Cargar catálogo de ejemplo** (sube los 20 productos con precios de ejemplo) y editar los precios reales.
+4. Cargar los 20 productos de ejemplo corriendo `supabase-casablanca-datos.sql` en el SQL Editor, y luego editar los precios reales desde `panel.html`.
 
 La llave pública es segura de publicar: el público solo puede **leer** lo visible; cambiar datos exige haber iniciado sesión con un usuario que esté en `perfiles`.
 

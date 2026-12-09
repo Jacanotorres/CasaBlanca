@@ -419,13 +419,7 @@
         <label>Mensaje por defecto<input name="mensaje" maxlength="120" value="${esc(config.mensaje)}"></label>
         <p class="error" id="err" role="alert" hidden></p>
         <button class="p-boton rojo" type="submit" ${admin ? '' : 'disabled'}>Guardar ajustes</button>${admin ? '' : '<small> Solo el administrador puede cambiar esto.</small>'}
-      </form>
-      <div class="tarjeta-ajustes">
-        <h3>Copias y datos</h3>
-        <p class="ayuda">${Datos.remoto ? 'Los datos viven en Supabase.' : 'Modo prueba: los datos viven en este navegador.'} Descarga una copia cuando quieras.</p>
-        <button type="button" class="p-boton" id="exportar">Descargar copia (JSON)</button>
-        ${admin ? `<button type="button" class="p-boton peligro" id="sembrar">${Datos.remoto ? 'Cargar catálogo de ejemplo' : 'Restablecer datos de ejemplo'}</button>` : ''}
-      </div>`;
+      </form>`;
     $('#form-ajustes').addEventListener('submit', async (e) => {
       e.preventDefault(); const f = new FormData(e.target); const err = $('#err');
       const wa = {}; let malo = '';
@@ -434,14 +428,6 @@
       err.hidden = true;
       const nueva = { ...config, whatsapp: wa, mensaje: String(f.get('mensaje') || '').trim() || config.mensaje };
       if (await intentar(async () => { await A.guardarConfig(nueva); return true; })) { config = nueva; registrar('ajustes', 'Se cambiaron los WhatsApp o el mensaje por defecto'); aviso('Ajustes guardados'); }
-    });
-    $('#exportar').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ exportado: new Date().toISOString(), productos, promociones: promos, config }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `casablanca-copia-${Datos.hoy()}.json`; a.click(); URL.revokeObjectURL(a.href);
-    });
-    $('#sembrar')?.addEventListener('click', async () => {
-      if (!confirm(Datos.remoto ? 'Se cargarán los 20 productos de ejemplo (si ya existen con el mismo código se sobrescriben sus precios). ¿Continuar?' : 'Se borrarán los cambios de este navegador y volverán los datos de ejemplo. ¿Continuar?')) return;
-      if (await intentar(async () => { await A.sembrar(); return true; })) { registrar('ajustes', 'Se cargó el catálogo de ejemplo'); [productos, promos] = await Promise.all([A.productos(), A.promos()]); aviso('Datos de ejemplo cargados'); }
     });
   }
 
