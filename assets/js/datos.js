@@ -5,6 +5,9 @@
    Si Supabase falla al cargar el sitio, se muestra el catálogo de data.js: la página nunca queda vacía. */
 const Datos = (() => {
   const remoto = !!(CB_SUPABASE.url && CB_SUPABASE.llave);
+  // Una misma base de datos sirve a varios negocios: cada fila lleva su `negocio` y cada sitio solo ve lo suyo.
+  const NEG = CB_SUPABASE.negocio || 'casablanca';
+  const CLAVE = CB_SUPABASE.claveConfig || 'general';
   const K = { prod: 'cb-demo-productos', promo: 'cb-demo-promos', conf: 'cb-demo-config', hist: 'cb-demo-historial', quien: 'cb-demo-usuario' };
 
   const leerLS = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } };
@@ -28,7 +31,7 @@ const Datos = (() => {
 
   const SEMILLA_CONFIG = {
     whatsapp: Object.fromEntries(SEDES.map((s) => [s.id, s.whatsapp || ''])),
-    mensaje: 'Hola Casablanca Store, quisiera hablar con un asesor.'
+    mensaje: `Hola ${SITE.nombre}, quisiera hablar con un asesor.`
   };
   const semillaProductos = () => PRODUCTOS.map((p, i) => ({
     id: p.id, cat: p.cat, nombre: p.nombre, detalle: p.detalle || '', precio: p.precio || 0, precioOferta: p.precioOferta || 0,
@@ -79,25 +82,25 @@ const Datos = (() => {
   const sb = async () => { if (!sbCliente) { await cargarSupabase(); sbCliente = window.supabase.createClient(CB_SUPABASE.url, CB_SUPABASE.llave); } return sbCliente; };
   const chequeo = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
   const deFila = (r) => ({ id: r.id, cat: r.cat, nombre: r.nombre, detalle: r.detalle || '', precio: r.precio || 0, precioOferta: r.precio_oferta || 0, foto: r.foto || '', destacado: !!r.destacado, agotado: !!r.agotado, activo: r.activo !== false, orden: r.orden || 0 });
-  const aFila = (p) => ({ id: p.id, cat: p.cat, nombre: p.nombre, detalle: p.detalle || '', precio: p.precio || 0, precio_oferta: p.precioOferta || 0, foto: p.foto || '', destacado: !!p.destacado, agotado: !!p.agotado, activo: p.activo !== false, orden: p.orden || 0 });
+  const aFila = (p) => ({ negocio: NEG, id: p.id, cat: p.cat, nombre: p.nombre, detalle: p.detalle || '', precio: p.precio || 0, precio_oferta: p.precioOferta || 0, foto: p.foto || '', destacado: !!p.destacado, agotado: !!p.agotado, activo: p.activo !== false, orden: p.orden || 0 });
   const promoDe = (r) => ({ id: r.id, titulo: r.titulo, texto: r.texto || '', etiqueta: r.etiqueta || '', estilo: r.estilo || 'negro', imagen: r.imagen || '', enlace: r.enlace || '', boton: r.boton || '', desde: r.desde || '', hasta: r.hasta || '', activa: r.activa !== false });
-  const promoA = (p) => ({ id: p.id, titulo: p.titulo, texto: p.texto || '', etiqueta: p.etiqueta || '', estilo: p.estilo || 'negro', imagen: p.imagen || '', enlace: p.enlace || '', boton: p.boton || '', desde: p.desde || null, hasta: p.hasta || null, activa: !!p.activa });
+  const promoA = (p) => ({ negocio: NEG, id: p.id, titulo: p.titulo, texto: p.texto || '', etiqueta: p.etiqueta || '', estilo: p.estilo || 'negro', imagen: p.imagen || '', enlace: p.enlace || '', boton: p.boton || '', desde: p.desde || null, hasta: p.hasta || null, activa: !!p.activa });
 
   const nube = {
-    async productos() { const c = await sb(); return chequeo(await c.from('productos').select('*').order('orden')).map(deFila); },
+    async productos() { const c = await sb(); return chequeo(await c.from('productos').select('*').eq('negocio', NEG).order('orden')).map(deFila); },
     async guardarProductos(arr) { const c = await sb(); chequeo(await c.from('productos').upsert(arr.map(aFila))); },
     async borrarProducto(id) { const c = await sb(); chequeo(await c.from('productos').delete().eq('id', id)); },
-    async promos() { const c = await sb(); return chequeo(await c.from('promociones').select('*').order('creado', { ascending: false })).map(promoDe); },
+    async promos() { const c = await sb(); return chequeo(await c.from('promociones').select('*').eq('negocio', NEG).order('creado', { ascending: false })).map(promoDe); },
     async guardarPromo(pr) { const c = await sb(); chequeo(await c.from('promociones').upsert(promoA(pr))); },
     async borrarPromo(id) { const c = await sb(); chequeo(await c.from('promociones').delete().eq('id', id)); },
     async config() {
-      const c = await sb(); const f = chequeo(await c.from('config').select('valor').eq('clave', 'general').maybeSingle());
+      const c = await sb(); const f = chequeo(await c.from('config').select('valor').eq('clave', CLAVE).maybeSingle());
       const v = f?.valor || {};
       return { ...SEMILLA_CONFIG, ...v, whatsapp: { ...SEMILLA_CONFIG.whatsapp, ...(v.whatsapp || {}) } };
     },
-    async guardarConfig(v) { const c = await sb(); chequeo(await c.from('config').upsert({ clave: 'general', valor: v })); },
-    async registrar(r) { const c = await sb(); await c.from('historial').insert({ usuario: r.usuario, accion: r.accion, detalle: r.detalle }); },
-    async historial(n) { const c = await sb(); return chequeo(await c.from('historial').select('*').order('creado', { ascending: false }).limit(n)); },
+    async guardarConfig(v) { const c = await sb(); chequeo(await c.from('config').upsert({ clave: CLAVE, valor: v })); },
+    async registrar(r) { const c = await sb(); await c.from('historial').insert({ negocio: NEG, usuario: r.usuario, accion: r.accion, detalle: r.detalle }); },
+    async historial(n) { const c = await sb(); return chequeo(await c.from('historial').select('*').eq('negocio', NEG).order('creado', { ascending: false }).limit(n)); },
     async subirFoto(archivo) {
       const c = await sb(); const blob = await reducirFoto(archivo, true);
       const ruta = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;

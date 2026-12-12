@@ -6,5 +6,8 @@
 // Esa llave es pública por diseño: la seguridad la dan las políticas del SQL.
 const CB_SUPABASE = {
   url: 'https://dyuoneygmatbpmylvmab.supabase.co',
-  llave: 'sb_publishable_w0nLwdwocGLbaZ_X482xQA_J52NJbmv'
+  llave: 'sb_publishable_w0nLwdwocGLbaZ_X482xQA_J52NJbmv',
+  // Esta base de datos la comparten varios negocios del mismo dueño: cada uno ve y edita solo lo suyo.
+  negocio: 'casablanca',
+  claveConfig: 'general'
 };
