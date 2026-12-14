@@ -111,7 +111,7 @@ const Datos = (() => {
     async sesion() {
       const c = await sb(); const { data: { session } } = await c.auth.getSession(); if (!session) return null;
       const { data: perfil } = await c.from('perfiles').select('*').eq('id', session.user.id).maybeSingle();
-      if (!perfil) return { sinPerfil: true, email: session.user.email };
+      if (!perfil || (perfil.negocio && perfil.negocio !== NEG)) return { sinPerfil: true, email: session.user.email };
       return { nombre: perfil.nombre || session.user.email, email: session.user.email, rol: perfil.rol };
     },
     async entrar({ email, clave }) {

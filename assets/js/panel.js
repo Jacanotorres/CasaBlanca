@@ -71,7 +71,7 @@
       const boton = $('button', e.target); boton.disabled = true; boton.textContent = 'Entrando…';
       try {
         const s = await A.entrar(d);
-        if (!s || s.sinPerfil) return pantallaEntrada('', '');
+        if (!s || s.sinPerfil) return pantallaEntrada('Esta cuenta no tiene acceso a este panel. Entra con la cuenta de este negocio.');
         ses = s; await cargarTodo();
       } catch (err) { pantallaEntrada(err.message); }
     });
@@ -434,7 +434,7 @@
   /* ---------- Arranque ---------- */
   (async () => {
     try { ses = await A.sesion(); } catch (e) { return pantallaEntrada(Datos.remoto ? 'No se pudo conectar con el servidor. Revisa config.js.' : e.message); }
-    if (ses?.sinPerfil) return pantallaEntrada('Tu cuenta aún no tiene permisos. Pídele al administrador que te dé acceso.');
+    if (ses?.sinPerfil) return pantallaEntrada('Esta cuenta no tiene acceso a este panel. Entra con la cuenta de este negocio.');
     if (ses) cargarTodo(); else pantallaEntrada();
   })();
 })();
